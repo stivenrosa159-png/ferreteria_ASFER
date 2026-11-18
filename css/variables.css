@@ -5,47 +5,46 @@
    ========================================================================== */
 
 :root {
-    /* Tipografia de alta legibilidad */
+    /* Tipografia de alta legibilidad fluida */
     --fuente-principal: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     
-    /* Identidad de Marca ASFER */
+    /* =======================================================================
+       REGLA DE ORO DE COLOR UI 60-30-10:
+       60% Color Dominante (Lienzo / Superficies limpias sin ruido)
+       30% Color Secundario (Estructura, Textos, Bordes y Soporte)
+       10% Color de Enganche (Atraer el clic, CTAs, Compra y Conversión)
+       ======================================================================= */
+
+    /* 10% COLOR DE ENGANCHE / ACCION PARA ATRAER EL CLICK (ROJO ASFER OFICIAL) */
+    --color-enganche-10: #E5191C;
+    --color-enganche-hover: #C41416;
+    --color-enganche-activo: #A50E10;
+    --color-enganche-suave: #FEECEB;
+    --color-enganche-borde: rgba(229, 25, 28, 0.28);
+    --color-enganche-brillo: rgba(229, 25, 28, 0.38);
     --rojo-marca: #E5191C;
     --rojo-marca-hover: #C41416;
     --rojo-marca-activo: #A50E10;
     --rojo-suave: #FEECEB;
-    --rojo-borde: rgba(229, 25, 28, 0.22);
-    --rojo-resplandor: rgba(229, 25, 28, 0.35);
+    --rojo-borde: rgba(229, 25, 28, 0.28);
+    --rojo-resplandor: rgba(229, 25, 28, 0.38);
 
-    /* Tonos de Acento y Estados */
-    --verde-exito: #16A34A;
-    --verde-suave: #DCFCE7;
-    --verde-borde: #86EFAC;
-    
-    --azul-info: #0284C7;
-    --azul-suave: #E0F2FE;
-    --azul-borde: #7DD3FC;
-
-    --ambar-alerta: #D97706;
-    --ambar-suave: #FEF3C7;
-    --ambar-borde: #FCD34D;
-
-    --morado-admin: #7C3AED;
-    --morado-suave: #EDE9FE;
-
-    /* Superficies y Fondos (Modo Claro Ergonomico) */
+    /* 60% COLOR PRINCIPAL / DOMINANTE (SUPERFICIES LIMPIAS, ESPACIO VISUAL) */
+    --color-base-60: #F8FAFC;
     --bg-cuerpo: #F8FAFC;
     --bg-superficie: #FFFFFF;
     --bg-superficie-alt: #F1F5F9;
     --bg-superficie-destacada: #F8FAFC;
     --bg-elevado: #FFFFFF;
 
-    /* Jerarquia de Texto */
+    /* 30% COLOR SECUNDARIO (ESTRUCTURA, TIPOGRAFIA Y CONTRASTE) */
+    --color-secundario-30: #0F172A;
     --texto-primario: #0F172A;
     --texto-secundario: #475569;
-    --texto-atenuado: #94A3B8;
+    --texto-atenuado: #64748B;
     --texto-blanco: #FFFFFF;
 
-    /* Bordes y Divisiones */
+    /* Bordes y Divisiones (Soporte al 30%) */
     --borde-sutil: #E2E8F0;
     --borde-medio: #CBD5E1;
     --borde-fuerte: #94A3B8;
@@ -76,16 +75,28 @@
    TEMA OSCURO MODERNO Y COMODO
    ========================================================================== */
 html[data-tema="oscuro"] {
+    /* 60% Base en modo oscuro */
+    --color-base-60: #0B0F17;
     --bg-cuerpo: #0B0F17;
     --bg-superficie: #131A26;
     --bg-superficie-alt: #1A2332;
     --bg-superficie-destacada: #17202D;
     --bg-elevado: #1F293D;
 
+    /* 10% Enganche en modo oscuro (Rojo de alto contraste) */
+    --color-enganche-10: #FF3B3E;
+    --color-enganche-hover: #E5191C;
+    --color-enganche-suave: #2E1214;
+    --color-enganche-borde: rgba(255, 59, 62, 0.45);
+    --color-enganche-brillo: rgba(255, 59, 62, 0.45);
+    --rojo-marca: #FF3B3E;
+    --rojo-marca-hover: #E5191C;
     --rojo-suave: #2E1214;
-    --rojo-borde: rgba(229, 25, 28, 0.38);
-    --rojo-resplandor: rgba(229, 25, 28, 0.45);
+    --rojo-borde: rgba(255, 59, 62, 0.45);
+    --rojo-resplandor: rgba(255, 59, 62, 0.45);
 
+    /* 30% Estructural / Textos */
+    --color-secundario-30: #F8FAFC;
     --texto-primario: #F8FAFC;
     --texto-secundario: #94A3B8;
     --texto-atenuado: #64748B;

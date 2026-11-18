@@ -2,7 +2,7 @@
 <html lang="es" data-tema="claro">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Ferretería ASFER | Constanza, República Dominicana</title>
     <meta name="description" content="Herramientas profesionales, electricidad, plomería, pintura y materiales de construcción en Constanza, RD. Catálogo interactivo y pedidos seguros en línea.">
     
@@ -31,18 +31,12 @@
 ========================================================================== -->
 <header>
     <div class="barra-navegacion">
-        <!-- Logo Vectorial de Marca ASFER (Sin imagenes externas ni emojis) -->
+        <!-- Logo Oficial ASFER (Nuevo Logo Oval Rojo Solicitado) -->
         <a href="#inicio" class="logo-marca" aria-label="Inicio Ferretería ASFER">
-            <div class="logo-icono-asfer">
-                <!-- Emblema Geometrico Hexagonal ASFER -->
-                <svg viewBox="0 0 24 24">
-                    <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" fill="none" stroke="#FFFFFF" stroke-width="2"></polygon>
-                    <path d="M12 6L7 16h2.5l1.2-2.5h2.6l1.2 2.5H17L12 6zm-0.1 5.2l0.8 1.8h-1.6l0.8-1.8z" fill="#FFFFFF"></path>
-                </svg>
-            </div>
+            <img src="imagenes/logo-asfer.png" alt="Ferretería ASFER" class="logo-imagen-asfer">
             <div class="logo-texto-bloque">
-                <span class="logo-nombre">ASFER<span>.</span></span>
-                <span class="logo-subtexto">Ferretería Constanza</span>
+                <span class="logo-nombre-tag">FERRETERÍA</span>
+                <span class="logo-subtexto">Constanza, R.D.</span>
             </div>
         </a>
 
@@ -52,45 +46,52 @@
             <li><a href="#productos">Catálogo</a></li>
             <li><a href="#como-funciona">Cómo Funciona</a></li>
             <li><a href="#sobre-asfer">Sobre ASFER</a></li>
-            <li><a href="#resenas-comunidad">El Banco de Reseñas</a></li>
-            <li><a href="#ubicacion">Ubicación</a></li>
-            <li><a href="#pagos">Pagos</a></li>
+            <li><a href="#resenas-comunidad">Reseñas</a></li>
+            <li><a href="#ubicacion">Ubicación y Pagos</a></li>
             <li><a href="#contacto">Contacto</a></li>
         </ul>
 
-        <!-- Acciones del Encabezado (Roles, Carrito, Configuracion) -->
+        <!-- Acciones del Encabezado (Carrito y Ajustes / Cuenta) -->
         <div class="acciones-header">
-            <!-- Boton de Control de Sesion y Roles (Cliente, Empleado, Admin) -->
-            <div id="contenedorBotonSesion">
-                <button class="btn-rol-panel" type="button" onclick="window.AppASFER.abrirModalAuth()">
-                    <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                    <span>Acceso / Roles</span>
-                </button>
-            </div>
-
-            <!-- Boton de Lista de Pedido (Carrito) -->
+            <!-- Boton de Lista de Pedido (Carrito con Enganche Visual) -->
             <button class="boton-carrito-header" type="button" onclick="window.CarritoASFER.abrirCarrito()">
                 <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
                 <span>Pedido</span>
                 <span class="contador-carrito" id="contadorCarrito">0</span>
             </button>
 
-            <!-- Menu Desplegable de Configuracion y Tema -->
+            <!-- Menu de Ajustes, Inicio de Sesion y Control de Roles (En el Engranaje) -->
             <div class="config-envoltorio">
-                <button class="boton-config" type="button" onclick="window.AppASFER.alternarConfig()" aria-label="Configuración de interfaz" title="Ajustes de visualización">
+                <button class="boton-config" type="button" onclick="window.AppASFER.alternarConfig()" aria-label="Ajustes de cuenta y sistema" title="Ajustes y Cuenta">
                     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    <span class="punto-sesion-config" id="puntoSesionConfig" style="display:none;" title="Sesión activa"></span>
                 </button>
 
                 <div class="panel-config" id="panelConfig">
+                    <!-- 1. Inicio de Sesión y Roles (Integrado dentro del Engranaje) -->
+                    <div id="seccionCuentaConfig">
+                        <!-- Inyectado dinamicamente con JS segun rol autenticado o invitado -->
+                    </div>
+
+                    <div class="separador-config"></div>
+
+                    <!-- 2. Preferencias Visuales (Modo Oscuro) -->
                     <div class="config-seccion config-fila">
-                        <span class="config-titulo">Modo oscuro</span>
+                        <div>
+                            <span class="config-titulo" style="display:block;">Modo oscuro</span>
+                            <small style="color:var(--texto-secundario); font-size:11.5px;">Tema confortable visual</small>
+                        </div>
                         <button class="interruptor" id="interruptorTema" type="button" onclick="window.AppASFER.alternarTema()" aria-label="Cambiar tema">
                             <span class="interruptor-bola"></span>
                         </button>
                     </div>
+
+                    <div class="separador-config"></div>
+
+                    <!-- 3. Información de Seguridad -->
                     <div class="config-seccion">
                         <span class="config-titulo">Seguridad del sistema</span>
-                        <p style="font-size:12px; color:var(--texto-secundario); line-height:1.4;">
+                        <p style="font-size:11.5px; color:var(--texto-secundario); line-height:1.4;">
                             Sesiones con cifrado SHA-256 y protección de fuerza bruta.
                         </p>
                     </div>
@@ -112,7 +113,7 @@
     <div class="banner-inicio">
         <img src="imagenes/fachada-asfer-1.jpeg" alt="Ferretería ASFER en Constanza" onerror="this.style.display='none'">
         <div class="banner-overlay"></div>
-        <div class="banner-contenido animar-entrada">
+        <div class="banner-contenido">
             <span class="banner-etiqueta">
                 <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
                 Calidad, Confianza y Soluciones en Constanza
@@ -514,7 +515,8 @@
      11. PIE DE PAGINA (FOOTER)
 ========================================================================== -->
 <footer>
-    <div class="contenedor">
+    <div class="contenedor" style="text-align:center; display:flex; flex-direction:column; align-items:center;">
+        <img src="imagenes/logo-asfer.png" alt="Ferretería ASFER" style="height:38px; width:auto; margin-bottom:10px; display:block; filter:drop-shadow(0 2px 8px rgba(229,25,28,0.3));">
         <p><strong>Ferretería ASFER, S.R.L.</strong> — Constanza, República Dominicana</p>
         <p style="margin-top:6px; font-size:12.5px;">Arquitectura modular segura con roles, cifrado criptográfico y visualización fluida por categoría.</p>
     </div>

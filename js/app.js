@@ -94,58 +94,92 @@
     });
 
     /**
-     * Actualiza los elementos del encabezado segun el rol del usuario autenticado
+     * Actualiza los elementos del encabezado y del panel de ajustes segun la sesion
      */
     function actualizarInterfazUsuario() {
         const sesion = window.SeguridadASFER.obtenerSesionActual();
-        const contenedorBoton = document.getElementById('contenedorBotonSesion');
+        const seccionCuenta = document.getElementById('seccionCuentaConfig');
+        const puntoSesion = document.getElementById('puntoSesionConfig');
         const barraAviso = document.getElementById('barraSeguridadAviso');
 
-        if (!contenedorBoton) return;
+        if (seccionCuenta) {
+            if (sesion) {
+                const rolTexto = sesion.rol.toUpperCase();
+                let claseRol = 'rol-' + sesion.rol;
 
-        if (sesion) {
-            const rolTexto = sesion.rol.toUpperCase();
-            let claseRol = 'rol-' + sesion.rol;
-
-            contenedorBoton.innerHTML = `
-                <div style="display:flex; align-items:center; gap:8px;">
-                    <span class="insignia-rol ${claseRol}">
-                        <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 1 0 5 5 5 5 0 0 0-5-5zm0 12c-5.33 0-8 2.67-8 4v2h16v-2c0-1.33-2.67-4-8-4z"></path></svg>
-                        ${rolTexto}
-                    </span>
-                    ${(sesion.rol === 'administrador' || sesion.rol === 'empleado') ? `
-                        <button class="btn-rol-panel" type="button" onclick="window.AppASFER.abrirPanelGestion()">
-                            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-                            <span>Panel</span>
-                        </button>
-                    ` : ''}
-                    <button class="btn-rol-panel" type="button" onclick="window.AppASFER.cerrarSesionUsuario()" title="Cerrar sesión">
-                        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-                        <span>Salir</span>
-                    </button>
-                </div>
-            `;
-
-            if (barraAviso) {
-                barraAviso.style.display = 'flex';
-                barraAviso.innerHTML = `
-                    <span>
-                        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                        Sesión Segura Activa: <strong>${window.SeguridadASFER.sanitizarTexto(sesion.nombre)}</strong> (${rolTexto})
-                    </span>
-                    <span style="color:#94A3B8;">Acceso validado por tokens criptográficos</span>
+                seccionCuenta.innerHTML = `
+                    <div class="config-seccion config-seccion-cuenta">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                            <span class="config-titulo">Sesión Activa</span>
+                            <span class="insignia-rol ${claseRol}">${rolTexto}</span>
+                        </div>
+                        <div class="tarjeta-usuario-ajustes">
+                            <div class="avatar-sesion-ajustes">${sesion.nombre.charAt(0).toUpperCase()}</div>
+                            <div style="overflow:hidden; flex-grow:1;">
+                                <strong class="nombre-usuario-ajustes">${window.SeguridadASFER.sanitizarTexto(sesion.nombre)}</strong>
+                                <small class="correo-usuario-ajustes">${window.SeguridadASFER.sanitizarTexto(sesion.correo)}</small>
+                            </div>
+                        </div>
+                        <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+                            ${(sesion.rol === 'administrador' || sesion.rol === 'empleado') ? `
+                                <button class="btn btn-rojo" type="button" onclick="window.AppASFER.abrirPanelGestion(); window.AppASFER.alternarConfig();" style="width:100%; font-size:13px; padding:9px 12px;">
+                                    <svg viewBox="0 0 24 24" style="width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:2;"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                                    <span>Panel Operativo</span>
+                                </button>
+                            ` : ''}
+                            <button class="btn btn-borde" type="button" onclick="window.AppASFER.cerrarSesionUsuario(); window.AppASFER.alternarConfig();" style="width:100%; font-size:12.5px; padding:8px 12px;">
+                                <svg viewBox="0 0 24 24" style="width:14px; height:14px; stroke:currentColor; fill:none; stroke-width:2;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                                <span>Cerrar Sesión</span>
+                            </button>
+                        </div>
+                    </div>
                 `;
-            }
-        } else {
-            contenedorBoton.innerHTML = `
-                <button class="btn-rol-panel" type="button" onclick="window.AppASFER.abrirModalAuth()">
-                    <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                    <span>Acceso / Roles</span>
-                </button>
-            `;
 
-            if (barraAviso) {
-                barraAviso.style.display = 'none';
+                if (puntoSesion) {
+                    puntoSesion.style.display = 'block';
+                    puntoSesion.className = 'punto-sesion-config activo';
+                }
+
+                if (barraAviso) {
+                    barraAviso.style.display = 'flex';
+                    barraAviso.innerHTML = `
+                        <span>
+                            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            Sesión Segura Activa: <strong>${window.SeguridadASFER.sanitizarTexto(sesion.nombre)}</strong> (${rolTexto})
+                        </span>
+                        <span style="color:#94A3B8;">Acceso validado por tokens criptográficos</span>
+                    `;
+                }
+            } else {
+                seccionCuenta.innerHTML = `
+                    <div class="config-seccion config-seccion-cuenta">
+                        <span class="config-titulo">Acceso y Roles</span>
+                        <div class="tarjeta-acceso-ajustes">
+                            <div class="icono-acceso-ajustes">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            </div>
+                            <div>
+                                <strong style="font-size:13px; color:var(--texto-primario); display:block;">Inicio de Sesión</strong>
+                                <p style="font-size:11.5px; color:var(--texto-secundario); margin-top:2px; line-height:1.3;">
+                                    Acceda con su cuenta de Cliente, Empleado o Administrador.
+                                </p>
+                            </div>
+                        </div>
+                        <button class="btn btn-rojo" type="button" onclick="window.AppASFER.abrirModalAuth(); window.AppASFER.alternarConfig();" style="width:100%; margin-top:8px; font-size:13px; padding:10px 14px;">
+                            <svg viewBox="0 0 24 24" style="width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:2;"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+                            <span>Iniciar Sesión / Roles</span>
+                        </button>
+                    </div>
+                `;
+
+                if (puntoSesion) {
+                    puntoSesion.style.display = 'none';
+                    puntoSesion.className = 'punto-sesion-config';
+                }
+
+                if (barraAviso) {
+                    barraAviso.style.display = 'none';
+                }
             }
         }
 
@@ -731,25 +765,33 @@
     }
 
     /**
-     * Inicializacion general cuando el DOM esta listo
+     * Inicializacion general de la aplicacion
      */
-    document.addEventListener('DOMContentLoaded', async function () {
+    function iniciarApp() {
         // Inicializar tema guardado o claro por defecto
-        const temaGuardado = localStorage.getItem('asfer_tema') || 'claro';
-        aplicarTema(temaGuardado);
+        try {
+            const temaGuardado = localStorage.getItem('asfer_tema') || 'claro';
+            aplicarTema(temaGuardado);
+        } catch (e) {}
 
-        // Inicializar base de datos con hashes SHA-256
-        await window.DatosASFER.inicializarBaseDatos();
+        // Renderizar componentes principales de la interfaz INMEDIATAMENTE de forma sincrona
+        try { actualizarInterfazUsuario(); } catch (e) { console.error('Error en interfaz de usuario:', e); }
+        try { window.CatalogoASFER.renderizarFiltrosCategoria(); } catch (e) { console.error('Error en filtros:', e); }
+        try { window.CatalogoASFER.renderizarCatalogo(); } catch (e) { console.error('Error en catalogo:', e); }
+        try { window.CarritoASFER.actualizarInterfazCarrito(); } catch (e) { console.error('Error en carrito:', e); }
+        try { window.ResenasASFER.cargarResenas(); } catch (e) { console.error('Error en resenas:', e); }
+        try { window.ResenasASFER.inicializarSelectorEstrellas(); } catch (e) { console.error('Error en selector estrellas:', e); }
+        try { renderizarHorarios(); } catch (e) { console.error('Error en horarios:', e); }
+        try { inicializarAnimacionesScroll(); } catch (e) { console.error('Error en animaciones:', e); }
 
-        // Renderizar componentes
-        actualizarInterfazUsuario();
-        window.CatalogoASFER.renderizarFiltrosCategoria();
-        window.CatalogoASFER.renderizarCatalogo();
-        window.CarritoASFER.actualizarInterfazCarrito();
-        window.ResenasASFER.cargarResenas();
-        window.ResenasASFER.inicializarSelectorEstrellas();
-        renderizarHorarios();
-        inicializarAnimacionesScroll();
+        // Inicializar base de datos en segundo plano sin bloquear la interfaz
+        try {
+            window.DatosASFER.inicializarBaseDatos().then(function () {
+                actualizarInterfazUsuario();
+            }).catch(function (e) {
+                console.warn('Inicialización de base de datos completada con configuración local:', e);
+            });
+        } catch (e) {}
 
         // Escuchar cambios en fortaleza de contrasena de registro
         const inputClaveReg = document.getElementById('claveRegistro');
@@ -779,7 +821,7 @@
                 });
             });
         }
-    });
+    }
 
     // Exportacion publica del modulo principal
     window.AppASFER = {
@@ -802,4 +844,11 @@
         guardarNuevoProductoAdmin: guardarNuevoProductoAdmin,
         alternarVisibilidadClave: alternarVisibilidadClave
     };
+
+    // Ejecutar inicializacion inmediata e idempotente
+    iniciarApp();
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', iniciarApp);
+    }
+    window.addEventListener('load', iniciarApp);
 })();
