@@ -206,7 +206,7 @@
     outline: none;
     border-color: var(--rojo-marca);
     background-color: var(--bg-superficie);
-    box-shadow: 0 0 0 3px var(--rojo-borde);
+    box-shadow: var(--sombra-xs);
 }
 
 .btn-ojo-pass {

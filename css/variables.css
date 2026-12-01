@@ -20,14 +20,12 @@
     --color-enganche-hover: #C41416;
     --color-enganche-activo: #A50E10;
     --color-enganche-suave: #FEECEB;
-    --color-enganche-borde: rgba(229, 25, 28, 0.28);
-    --color-enganche-brillo: rgba(229, 25, 28, 0.38);
+    --color-enganche-borde: rgba(229, 25, 28, 0.24);
     --rojo-marca: #E5191C;
     --rojo-marca-hover: #C41416;
     --rojo-marca-activo: #A50E10;
     --rojo-suave: #FEECEB;
-    --rojo-borde: rgba(229, 25, 28, 0.28);
-    --rojo-resplandor: rgba(229, 25, 28, 0.38);
+    --rojo-borde: rgba(229, 25, 28, 0.24);
 
     /* 60% COLOR PRINCIPAL / DOMINANTE (SUPERFICIES LIMPIAS, ESPACIO VISUAL) */
     --color-base-60: #F8FAFC;
@@ -55,7 +53,7 @@
     --sombra-md: 0 8px 18px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -2px rgba(15, 23, 42, 0.03);
     --sombra-lg: 0 16px 32px -4px rgba(15, 23, 42, 0.10), 0 8px 16px -4px rgba(15, 23, 42, 0.04);
     --sombra-xl: 0 24px 48px -12px rgba(15, 23, 42, 0.16);
-    --sombra-flotante: 0 20px 35px -5px rgba(229, 25, 28, 0.32);
+    --sombra-flotante: 0 12px 24px -4px rgba(15, 23, 42, 0.14);
 
     /* Radios */
     --radio-xs: 4px;
@@ -83,17 +81,15 @@ html[data-tema="oscuro"] {
     --bg-superficie-destacada: #17202D;
     --bg-elevado: #1F293D;
 
-    /* 10% Enganche en modo oscuro (Rojo de alto contraste) */
-    --color-enganche-10: #FF3B3E;
-    --color-enganche-hover: #E5191C;
+    /* 10% Enganche en modo oscuro */
+    --color-enganche-10: #E5191C;
+    --color-enganche-hover: #C41416;
     --color-enganche-suave: #2E1214;
-    --color-enganche-borde: rgba(255, 59, 62, 0.45);
-    --color-enganche-brillo: rgba(255, 59, 62, 0.45);
-    --rojo-marca: #FF3B3E;
-    --rojo-marca-hover: #E5191C;
+    --color-enganche-borde: rgba(229, 25, 28, 0.35);
+    --rojo-marca: #E5191C;
+    --rojo-marca-hover: #C41416;
     --rojo-suave: #2E1214;
-    --rojo-borde: rgba(255, 59, 62, 0.45);
-    --rojo-resplandor: rgba(255, 59, 62, 0.45);
+    --rojo-borde: rgba(229, 25, 28, 0.35);
 
     /* 30% Estructural / Textos */
     --color-secundario-30: #F8FAFC;
@@ -110,7 +106,7 @@ html[data-tema="oscuro"] {
     --sombra-md: 0 10px 24px -4px rgba(0, 0, 0, 0.6);
     --sombra-lg: 0 18px 36px -6px rgba(0, 0, 0, 0.7);
     --sombra-xl: 0 26px 52px -10px rgba(0, 0, 0, 0.85);
-    --sombra-flotante: 0 20px 35px -5px rgba(229, 25, 28, 0.45);
+    --sombra-flotante: 0 14px 28px -4px rgba(0, 0, 0, 0.65);
 
     --verde-suave: #052E16;
     --verde-borde: #166534;
